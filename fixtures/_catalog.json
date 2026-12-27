@@ -1,0 +1,35 @@
+{
+  "FH-DRC-60": {
+    "id": "FH-DRC-60",
+    "title": "Daily Root Complex",
+    "url": "https://www.fernhollow.example/products/daily-root-complex",
+    "description": "A daily capsule with marine collagen, saw palmetto, and biotin.",
+    "featured_image": {
+      "full": { "src": "https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/daily-root-complex.png" },
+      "thumbnail": { "src": "https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/daily-root-complex.png" }
+    },
+    "metadata": { "price": "58.00", "tagline": "Four capsules a day with a meal. Built for thinning at the part and crown.", "size": "Case of 6, 60 capsules each" }
+  },
+  "FH-SS-2OZ": {
+    "id": "FH-SS-2OZ",
+    "title": "Scalp Serum",
+    "url": "https://www.fernhollow.example/products/scalp-serum",
+    "description": "A light leave-in for the scalp, used at night.",
+    "featured_image": {
+      "full": { "src": "https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/scalp-serum.png" },
+      "thumbnail": { "src": "https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/scalp-serum.png" }
+    },
+    "metadata": { "price": "48.00", "size": "Case of 6, 2 oz each" }
+  },
+  "FH-GS-8OZ": {
+    "id": "FH-GS-8OZ",
+    "title": "Gentle Scalp Wash",
+    "url": "https://www.fernhollow.example/products/gentle-scalp-wash",
+    "description": "A low-lather wash that cleans without stripping.",
+    "featured_image": {
+      "full": { "src": "https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/gentle-scalp-wash.png" },
+      "thumbnail": { "src": "https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/gentle-scalp-wash.png" }
+    },
+    "metadata": { "price": "26.00" }
+  }
+}

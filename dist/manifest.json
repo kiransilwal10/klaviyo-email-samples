@@ -1,0 +1,26 @@
+{
+  "pro-serum-launch": {
+    "title": "Scalp Serum is now open for wholesale",
+    "subject": "Scalp Serum is now open for wholesale",
+    "preheader": "Your pricing, opening-order terms, and a quick way to restock your usuals.",
+    "utm_campaign": "cmp_b2b_scalp-serum-wholesale_20270112",
+    "sends": "One-off campaign to the Pro (wholesale) segment: salons, dermatology practices, med spas.",
+    "bytes": 16143
+  },
+  "refill-reminder": {
+    "title": "Your Fernhollow refill is coming up",
+    "subject": "Your refill ships {% if event.next_charge_date %}{{ event.next_charge_date|format_date_string|date:'F j' }}{% else %}soon{% endif %}",
+    "preheader": "Nothing to do if you're all set. Skip, move, or add to it before it ships.",
+    "utm_campaign": "flow_refill-reminder_e1",
+    "sends": "Refill reminder flow, email 1. Triggered by the subscription app's upcoming-charge event, three days ahead.",
+    "bytes": 17351
+  },
+  "welcome-01": {
+    "title": "Welcome to Fernhollow",
+    "subject": "Welcome to Fernhollow. Here's how this works.",
+    "preheader": "What to expect month by month, and one small thing to do today.",
+    "utm_campaign": "flow_welcome_e1",
+    "sends": "Welcome flow, email 1. Triggered when someone joins the newsletter list.",
+    "bytes": 18968
+  }
+}

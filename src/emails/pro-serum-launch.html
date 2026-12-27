@@ -1,0 +1,131 @@
+<!-- @meta
+title: Scalp Serum is now open for wholesale
+subject: Scalp Serum is now open for wholesale
+preheader: Your pricing, opening-order terms, and a quick way to restock your usuals.
+utm_campaign: cmp_b2b_scalp-serum-wholesale_20270112
+sends: One-off campaign to the Pro (wholesale) segment: salons, dermatology practices, med spas.
+-->
+<!-- @include open.html -->
+<!-- @include header.html -->
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-card" style="background-color:#FFFDF8;border-radius:12px;">
+
+  <!--# ---------- hero ---------- -->
+  <tr>
+    <td class="px c-ink" style="padding:40px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+      <p class="c-accent" style="margin:0 0 12px 0;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9A4117;">Fernhollow Pro</p>
+      <h1 class="h1 serif c-ink" style="margin:0 0 16px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:36px;line-height:42px;font-weight:600;letter-spacing:-0.4px;color:#1E2A22;">Scalp Serum is now open for wholesale.</h1>
+
+      <p style="margin:0 0 16px 0;font-size:16px;line-height:26px;">Hi {{ first_name|title|default:'there' }},</p>
+
+      <!--# Same announcement, worded for who's reading. The fallback noun changes
+            with the branch so a missing Practice Name still reads right. -->
+      {% if person|lookup:'Account Type' == 'Salon' %}
+      <p style="margin:0 0 24px 0;font-size:16px;line-height:26px;">Clients already ask what they can do about thinning along the part. Starting today, {{ person|lookup:'Practice Name'|default:'your salon' }} can send them home with Scalp Serum, the same leave-in our subscribers have been using since spring.</p>
+      {% elif person|lookup:'Account Type' == 'Dermatology' %}
+      <p style="margin:0 0 24px 0;font-size:16px;line-height:26px;">Patients often want something topical to use between visits. Starting today, {{ person|lookup:'Practice Name'|default:'your practice' }} can stock Scalp Serum, the same leave-in our subscribers have been using since spring.</p>
+      {% else %}
+      <p style="margin:0 0 24px 0;font-size:16px;line-height:26px;">Starting today, {{ person|lookup:'Practice Name'|default:'your team' }} can order Scalp Serum at wholesale. It's the same leave-in our subscribers have been using since spring.</p>
+      {% endif %}
+
+      <!-- @include button.html href="https://pro.fernhollow.example/order?add=FH-SS-2OZ" label="Order Scalp Serum" utm="hero_cta" -->
+    </td>
+  </tr>
+
+  <!--# ---------- pricing ---------- -->
+  <tr>
+    <td class="px c-ink" style="padding:36px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+      <h2 class="serif c-ink" style="margin:0 0 12px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:24px;line-height:30px;font-weight:600;color:#1E2A22;">Your pricing</h2>
+
+      <!--# A real data table, so no role="presentation" here. Screen readers
+            announce the column and row headers as you move through it. -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:15px;line-height:23px;">
+        <tr>
+          <th scope="col" align="left" class="rule c-muted" style="padding:8px 8px 8px 0;border-bottom:1px solid #DDD6C6;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#56605A;">Product</th>
+          <th scope="col" align="right" class="rule c-muted" style="white-space:nowrap;padding:8px 8px;border-bottom:1px solid #DDD6C6;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#56605A;">Retail</th>
+          <th scope="col" align="right" class="rule c-muted" style="white-space:nowrap;padding:8px 0 8px 8px;border-bottom:1px solid #DDD6C6;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#56605A;">Your price</th>
+        </tr>
+        <!--# Anything other than Preferred, including a missing tier, gets Partner
+              pricing. Partner is the base tier, so nobody is shown a price they can't get. -->
+        {% if person|lookup:'Pro Tier' == 'Preferred' %}
+        <tr>
+          <th scope="row" align="left" class="rule" style="padding:12px 8px 12px 0;border-bottom:1px solid #DDD6C6;font-weight:400;">Scalp Serum, 2 oz</th>
+          <td align="right" class="rule" style="white-space:nowrap;padding:12px 8px;border-bottom:1px solid #DDD6C6;">$48.00</td>
+          <td align="right" class="rule" style="white-space:nowrap;padding:12px 0 12px 8px;border-bottom:1px solid #DDD6C6;font-weight:700;">$28.80</td>
+        </tr>
+        <tr>
+          <th scope="row" align="left" class="rule" style="padding:12px 8px 12px 0;border-bottom:1px solid #DDD6C6;font-weight:400;">Backbar size, 8 oz</th>
+          <td align="right" class="rule" style="white-space:nowrap;padding:12px 8px;border-bottom:1px solid #DDD6C6;">Pro only</td>
+          <td align="right" class="rule" style="white-space:nowrap;padding:12px 0 12px 8px;border-bottom:1px solid #DDD6C6;font-weight:700;">$72.00</td>
+        </tr>
+        {% else %}
+        <tr>
+          <th scope="row" align="left" class="rule" style="padding:12px 8px 12px 0;border-bottom:1px solid #DDD6C6;font-weight:400;">Scalp Serum, 2 oz</th>
+          <td align="right" class="rule" style="white-space:nowrap;padding:12px 8px;border-bottom:1px solid #DDD6C6;">$48.00</td>
+          <td align="right" class="rule" style="white-space:nowrap;padding:12px 0 12px 8px;border-bottom:1px solid #DDD6C6;font-weight:700;">$33.60</td>
+        </tr>
+        <tr>
+          <th scope="row" align="left" class="rule" style="padding:12px 8px 12px 0;border-bottom:1px solid #DDD6C6;font-weight:400;">Backbar size, 8 oz</th>
+          <td align="right" class="rule" style="white-space:nowrap;padding:12px 8px;border-bottom:1px solid #DDD6C6;">Pro only</td>
+          <td align="right" class="rule" style="white-space:nowrap;padding:12px 0 12px 8px;border-bottom:1px solid #DDD6C6;font-weight:700;">$84.00</td>
+        </tr>
+        {% endif %}
+      </table>
+
+      <p class="c-muted" style="margin:12px 0 0 0;font-size:14px;line-height:22px;color:#56605A;">{% if person|lookup:'Pro Tier' == 'Preferred' %}Preferred pricing, 40% off retail.{% else %}Partner pricing, 30% off retail. Preferred pricing starts at $2,500 in orders per quarter.{% endif %} Opening orders placed by January 31 ship free and include a counter display.</p>
+    </td>
+  </tr>
+
+  <!--# ---------- restock ---------- -->
+  <!--# Recommended Products is a list of catalog IDs on the profile. No list,
+        no section. One catalog lookup runs per ID. -->
+  {% if person|lookup:'Recommended Products' %}
+  <tr>
+    <td class="px c-ink" style="padding:36px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+      <h2 class="serif c-ink" style="margin:0 0 4px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:24px;line-height:30px;font-weight:600;color:#1E2A22;">Restock your usuals</h2>
+      <p class="c-muted" style="margin:0 0 14px 0;font-size:14px;line-height:22px;color:#56605A;">From your recent orders.</p>
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        {% for product_id in person|lookup:'Recommended Products' %}
+        {% catalog product_id %}
+        <tr>
+          <td class="rule" width="72" valign="middle" style="padding:14px 0;border-top:1px solid #DDD6C6;">
+            <img src="{{ catalog_item.featured_image.thumbnail.src }}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:6px;">
+          </td>
+          <td class="rule" valign="middle" style="padding:14px 12px 14px 0;border-top:1px solid #DDD6C6;">
+            <p style="margin:0;font-size:16px;line-height:24px;font-weight:700;">{{ catalog_item.title }}</p>
+            <p class="c-muted" style="margin:0;font-size:14px;line-height:22px;color:#56605A;">{{ catalog_item.metadata|lookup:'size'|default:'Case of 6' }}</p>
+          </td>
+          <!--# aria-label names the product, so a screen reader's list of links
+                isn't just "Reorder, Reorder, Reorder". -->
+          <td class="rule" align="right" valign="middle" style="padding:14px 0;border-top:1px solid #DDD6C6;font-size:15px;line-height:23px;font-weight:600;">
+            <a href="https://pro.fernhollow.example/order?add={{ catalog_item.id }}" data-utm="restock_item-{{ forloop.counter }}" aria-label="Reorder {{ catalog_item.title }}" class="c-link" style="color:#1F4A33;text-decoration:underline;">Reorder</a>
+          </td>
+        </tr>
+        {% endcatalog %}
+        {% endfor %}
+      </table>
+    </td>
+  </tr>
+  {% endif %}
+
+  <!--# ---------- who to ask ---------- -->
+  <tr>
+    <td class="px" style="padding:36px 32px 36px 32px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td class="rule c-ink" style="border-top:1px solid #DDD6C6;padding:24px 0 0 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:23px;color:#1E2A22;">
+            {% if person|lookup:'Account Rep Name' %}
+            <p style="margin:0;"><strong>{{ person|lookup:'Account Rep Name' }}</strong> looks after your account. For terms, displays, or staff training, write to <a href="mailto:{{ person|lookup:'Account Rep Email'|default:'pro@fernhollow.example' }}" class="c-link" style="color:#1F4A33;text-decoration:underline;">{{ person|lookup:'Account Rep Email'|default:'pro@fernhollow.example' }}</a>.</p>
+            {% else %}
+            <p style="margin:0;"><strong>Questions about terms, displays, or staff training?</strong> Write to <a href="mailto:pro@fernhollow.example" class="c-link" style="color:#1F4A33;text-decoration:underline;">pro@fernhollow.example</a> and the wholesale team will get back to you within a business day.</p>
+            {% endif %}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+<!-- @include footer.html reason="You're getting this because you have a Fernhollow Pro wholesale account." -->
+<!-- @include close.html -->

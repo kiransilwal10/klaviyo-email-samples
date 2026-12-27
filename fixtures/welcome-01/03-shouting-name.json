@@ -1,0 +1,14 @@
+{
+  "_about": "Name typed in all caps at checkout. Product match has no tagline in the catalog.",
+  "_now": "2027-01-04",
+  "person": {
+    "first_name": "DEVON",
+    "email": "devon@example.com",
+    "Hair Goal": "Postpartum",
+    "Recommended Product ID": "FH-GS-8OZ"
+  },
+  "expect": {
+    "contains": ["Good to have you here, Devon.", "after having a baby", "Gentle Scalp Wash", "Picked from your quiz answers.", "Start my routine"],
+    "excludes": ["DEVON", "Take the hair quiz"]
+  }
+}

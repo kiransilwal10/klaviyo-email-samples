@@ -1,0 +1,11 @@
+{
+  "_about": "Imported from a trade-show list: an address and nothing else.",
+  "_now": "2027-01-12",
+  "person": {
+    "email": "orders@example.com"
+  },
+  "expect": {
+    "contains": ["Hi there,", "your team can order Scalp Serum", "$33.60", "Partner pricing", "Questions about terms, displays, or staff training?"],
+    "excludes": ["Restock your usuals", "looks after your account"]
+  }
+}

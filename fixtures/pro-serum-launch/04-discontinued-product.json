@@ -1,0 +1,11 @@
+{
+  "_about": "One of the restock IDs has been removed from the catalog. Klaviyo skips the send.",
+  "_now": "2027-01-12",
+  "person": {
+    "first_name": "Lena",
+    "email": "lena@example.com",
+    "Account Type": "Salon",
+    "Recommended Products": ["FH-DRC-60", "FH-OLD-001"]
+  },
+  "expect": { "skipped": true }
+}

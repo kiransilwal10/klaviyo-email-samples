@@ -1,0 +1,12 @@
+{
+  "_about": "Signed up from the footer form: no name, no quiz, not a subscriber.",
+  "_now": "2027-01-04",
+  "person": {
+    "email": "reader@example.com",
+    "Hair Goal": "Shedding"
+  },
+  "expect": {
+    "contains": ["Good to have you here.", "shower drain", "Take the hair quiz", "Start my routine"],
+    "excludes": ["have you here,", "Your quiz match", "Manage my subscription"]
+  }
+}

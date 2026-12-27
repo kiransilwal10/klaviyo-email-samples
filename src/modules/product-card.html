@@ -1,0 +1,27 @@
+<!--# product-card: image beside copy on desktop, stacked on mobile.
+      The two columns are inline-block divs that wrap on their own when the
+      screen is too narrow, so it still stacks where media queries are ignored.
+      Outlook gets a plain two-cell table.
+      params: img, alt, eyebrow, title, body, href, cta, utm -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-panel" style="background-color:#E7ECDF;border-radius:10px;">
+  <tr>
+    <td style="padding:20px;font-size:0;line-height:0;">
+      <!--[if mso]><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="160" valign="top"><![endif]-->
+      <div style="display:inline-block;width:100%;max-width:160px;vertical-align:top;">
+        <img src="[[img]]" width="160" height="160" alt="[[alt]]" style="display:block;width:100%;max-width:160px;height:auto;border-radius:8px;">
+      </div>
+      <!--[if mso]></td><td width="336" valign="top"><![endif]-->
+      <div class="col" style="display:inline-block;width:100%;max-width:336px;vertical-align:top;">
+        <div class="col-pad" style="padding:4px 0 0 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+          <p class="c-accent" style="margin:0 0 6px 0;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9A4117;">[[eyebrow]]</p>
+          <h2 class="serif c-ink" style="margin:0 0 8px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:600;color:#1E2A22;">[[title]]</h2>
+          <p class="c-ink" style="margin:0 0 12px 0;font-size:15px;line-height:23px;color:#1E2A22;">[[body]]</p>
+          <p style="margin:0;font-size:15px;line-height:23px;font-weight:600;">
+            <a href="[[href]]" data-utm="[[utm]]" class="c-link" style="color:#1F4A33;text-decoration:underline;">[[cta]]</a>
+          </p>
+        </div>
+      </div>
+      <!--[if mso]></td></tr></table><![endif]-->
+    </td>
+  </tr>
+</table>

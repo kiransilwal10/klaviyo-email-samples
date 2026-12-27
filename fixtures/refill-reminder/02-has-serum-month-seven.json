@@ -1,0 +1,26 @@
+{
+  "_about": "Already gets the serum, so no add-on. Seven months in, so the later milestone shows.",
+  "_now": "2027-01-02",
+  "person": {
+    "first_name": "theo",
+    "email": "theo@example.com",
+    "Subscription Month": 7,
+    "Has Scalp Serum": true
+  },
+  "event": {
+    "subscription_id": "sub_51877",
+    "next_charge_date": "2027-01-18T00:00:00",
+    "$value": 106.0,
+    "shipping_address": { "city": "Tulsa", "region": "OK" },
+    "extra": {
+      "line_items": [
+        { "title": "Daily Root Complex", "variant": "60 capsules", "quantity": 1, "line_price": 58.0, "image": "https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/daily-root-complex.png" },
+        { "title": "Scalp Serum", "variant": "2 oz", "quantity": 1, "line_price": 48.0, "image": "https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/scalp-serum.png" }
+      ]
+    }
+  },
+  "expect": {
+    "contains": ["Your refill ships Monday, January 18.", "Theo, nothing to do", "Month 7", "Time for a side-by-side", "$106.00"],
+    "excludes": ["Add Scalp Serum to this refill", "A good time for a photo"]
+  }
+}

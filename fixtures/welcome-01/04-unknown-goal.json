@@ -1,0 +1,13 @@
+{
+  "_about": "Quiz answer we have no copy for. Should fall through to the general intro.",
+  "_now": "2027-01-04",
+  "person": {
+    "first_name": "Ana",
+    "email": "ana@example.com",
+    "Hair Goal": "Texture change"
+  },
+  "expect": {
+    "contains": ["Good to have you here, Ana.", "Whatever brought you here", "Take the hair quiz"],
+    "excludes": ["You told us"]
+  }
+}

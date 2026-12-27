@@ -1,0 +1,19 @@
+{
+  "_about": "The event arrived with an empty line_items list.",
+  "_now": "2027-01-02",
+  "person": {
+    "first_name": "Priya",
+    "email": "priya@example.com",
+    "Subscription Month": 1
+  },
+  "event": {
+    "subscription_id": "sub_60012",
+    "next_charge_date": "2027-01-09T00:00:00",
+    "shipping_address": { "city": "Madison", "region": "WI" },
+    "extra": { "line_items": [] }
+  },
+  "expect": {
+    "contains": ["Your refill ships Saturday, January 9.", "Your usual order.", "Shipping to Madison, WI."],
+    "excludes": ["Total", "Month 1", "Qty"]
+  }
+}

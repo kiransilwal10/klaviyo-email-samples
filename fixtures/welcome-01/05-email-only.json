@@ -1,0 +1,11 @@
+{
+  "_about": "The emptiest profile that can receive this email: an address and nothing else.",
+  "_now": "2027-01-04",
+  "person": {
+    "email": "someone@example.com"
+  },
+  "expect": {
+    "contains": ["Good to have you here.", "Whatever brought you here", "Take the hair quiz", "Start my routine"],
+    "excludes": ["have you here,", "You told us"]
+  }
+}

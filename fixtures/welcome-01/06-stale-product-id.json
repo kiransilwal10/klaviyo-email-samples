@@ -1,0 +1,10 @@
+{
+  "_about": "Recommended Product ID points at something no longer in the catalog. Klaviyo skips the send.",
+  "_now": "2027-01-04",
+  "person": {
+    "first_name": "Jules",
+    "email": "jules@example.com",
+    "Recommended Product ID": "FH-OLD-001"
+  },
+  "expect": { "skipped": true }
+}

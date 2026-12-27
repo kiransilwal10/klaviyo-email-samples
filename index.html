@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand-coded Klaviyo emails | Kiran Silwal</title>
+<meta name="description" content="Three hand-coded, modular, live text emails written for Klaviyo, each rendered against good and missing data.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f6f3; --panel: #ffffff; --ink: #1c1d1f; --muted: #5f6368;
+    --line: #dedcd6; --accent: #1f4a33; --accent-ink: #ffffff; --code: #f0eee9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141516; --panel: #1d1f21; --ink: #ecebe7; --muted: #a3a7ab;
+      --line: #33363a; --accent: #cfe4c9; --accent-ink: #12301f; --code: #26292c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.top { padding: 56px 0 8px; }
+  header.top h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.02em; }
+  header.top p { max-width: 68ch; margin: 0 0 12px; }
+  .meta { color: var(--muted); font-size: 15px; }
+  .meta a { margin-right: 18px; white-space: nowrap; }
+
+  section.email {
+    display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px;
+    padding: 48px 0; border-top: 1px solid var(--line); margin-top: 40px;
+  }
+  section.email h2 { font-size: 24px; line-height: 1.25; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .kind { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .notes { margin: 0 0 20px; padding-left: 18px; }
+  .notes li { margin-bottom: 6px; }
+  dl.facts { margin: 0 0 24px; font-size: 14px; }
+  dl.facts dt { color: var(--muted); }
+  dl.facts dd { margin: 0 0 10px; overflow-wrap: anywhere; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+
+  h3.label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px; }
+  .scenarios { display: grid; gap: 6px; margin-bottom: 20px; }
+  .scenarios button {
+    font: inherit; font-size: 14px; line-height: 1.4; text-align: left; cursor: pointer;
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .scenarios button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .scenarios button span { display: block; color: var(--muted); font-size: 13px; }
+  .scenarios button:focus-visible, .widths button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  details { font-size: 14px; }
+  summary { cursor: pointer; color: var(--muted); }
+  pre { background: var(--code); padding: 12px; border-radius: 8px; overflow: auto; max-height: 320px; margin: 8px 0 0; }
+
+  .stage { min-width: 0; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .widths { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .widths button { font: inherit; font-size: 14px; border: 0; background: var(--panel); color: var(--ink); padding: 6px 14px; cursor: pointer; }
+  .widths button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .bar a { font-size: 14px; color: var(--muted); margin-left: 14px; white-space: nowrap; }
+  .frame { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 0 auto; background: var(--panel); }
+  .frame iframe { display: block; width: 100%; border: 0; height: 900px; }
+  .skipped { padding: 48px 28px; text-align: center; color: var(--muted); }
+  .skipped strong { display: block; color: var(--ink); font-size: 18px; margin-bottom: 8px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0 56px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    section.email { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; }
+    header.top h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Hand-coded Klaviyo emails</h1>
+    <p>Three emails for Fernhollow, a hair wellness brand I made up for this. Each one is hand-written HTML with Klaviyo template tags, assembled from shared modules, with all copy as live text.</p>
+    <p>The part I care most about is what happens when the data is incomplete. Pick a profile on the left and the same template renders against it, so you can see every fallback do its job.</p>
+    <p class="meta">
+      Kiran Silwal
+      &nbsp;·&nbsp; <a href="https://github.com/kiransilwal10/klaviyo-email-samples">Code on GitHub</a>
+      <a href="https://www.linkedin.com/in/silwal-kiran/">LinkedIn</a>
+      <a href="mailto:kiransilwal2002@gmail.com">kiransilwal2002@gmail.com</a>
+    </p>
+  </header>
+
+  <main id="emails"></main>
+
+  <footer>
+    Fernhollow isn't a real company and its links go nowhere. Previews follow your system's light or dark setting. Product art is placeholder SVG I drew and exported to PNG.
+  </footer>
+</div>
+
+<template id="email-template">
+  <section class="email">
+    <div class="about">
+      <h2></h2>
+      <p class="kind"></p>
+      <ul class="notes"></ul>
+      <dl class="facts">
+        <dt>Subject</dt><dd class="subject"></dd>
+        <dt>utm_campaign</dt><dd><code class="campaign"></code></dd>
+        <dt>Compiled size</dt><dd class="size"></dd>
+      </dl>
+      <h3 class="label">Render it against</h3>
+      <div class="scenarios"></div>
+      <details>
+        <summary>Data for this profile</summary>
+        <pre class="data"></pre>
+      </details>
+    </div>
+    <div class="stage">
+      <div class="bar">
+        <div class="widths" role="group" aria-label="Preview width">
+          <button type="button" data-width="640" aria-pressed="true">Desktop</button>
+          <button type="button" data-width="390" aria-pressed="false">Phone</button>
+        </div>
+        <div>
+          <a class="source">Source</a>
+          <a class="compiled">Compiled HTML</a>
+        </div>
+      </div>
+      <div class="frame" style="max-width:640px"></div>
+    </div>
+  </section>
+</template>
+
+<script src="preview/data.js"></script>
+<script>
+  const REPO = "https://github.com/kiransilwal10/klaviyo-email-samples/blob/main/";
+
+  const EMAILS = [
+    {
+      id: "welcome-01",
+      name: "Welcome, email 1",
+      notes: [
+        "With no first name, the headline ends a few words sooner. There is no “Hi there”.",
+        "The intro changes with the quiz answer, and falls back to general copy for answers it doesn't know.",
+        "The product match is a catalog lookup. Without one, the block becomes a prompt to take the quiz.",
+      ],
+    },
+    {
+      id: "refill-reminder",
+      name: "Refill reminder",
+      notes: [
+        "The ship date is formatted from an ISO string in the event, or reads “soon” if it's missing.",
+        "Line items are looped from event data. Photo, variant, price, total and address can each be absent.",
+        "The add-on offer is hidden for people who already get that product.",
+      ],
+    },
+    {
+      id: "pro-serum-launch",
+      name: "Wholesale launch (B2B)",
+      notes: [
+        "Copy changes with the account type, and pricing with the wholesale tier.",
+        "Pricing is a real data table with header cells, not a layout table.",
+        "The restock list loops catalog lookups over a list stored on the profile.",
+      ],
+    },
+  ];
+
+  const template = document.getElementById("email-template");
+  const main = document.getElementById("emails");
+
+  function label(id) {
+    return id.replace(/^\d+-/, "").replace(/-/g, " ");
+  }
+
+  for (const email of EMAILS) {
+    const info = window.PREVIEWS[email.id];
+    const node = template.content.cloneNode(true);
+    const frame = node.querySelector(".frame");
+    const data = node.querySelector(".data");
+
+    node.querySelector("h2").textContent = email.name;
+    node.querySelector(".kind").textContent = info.sends;
+    node.querySelector(".subject").textContent = info.subject;
+    node.querySelector(".campaign").textContent = info.utm_campaign;
+    node.querySelector(".size").textContent = (info.bytes / 1024).toFixed(1) + " KB";
+    node.querySelector(".source").href = REPO + "src/emails/" + email.id + ".html";
+    node.querySelector(".compiled").href = REPO + "dist/" + email.id + ".html";
+    for (const note of email.notes) {
+      const item = document.createElement("li");
+      item.textContent = note;
+      node.querySelector(".notes").append(item);
+    }
+
+    const buttons = [];
+    function show(scenario, button) {
+      for (const other of buttons) other.setAttribute("aria-pressed", other === button);
+      data.textContent = JSON.stringify(scenario.data, null, 2);
+      frame.replaceChildren();
+      if (scenario.skipped) {
+        const note = document.createElement("div");
+        note.className = "skipped";
+        note.innerHTML = "<strong>Klaviyo would skip this send.</strong>A catalog lookup that finds nothing cancels the message for that profile. Nothing broken goes out, but nothing goes out at all, so stale product IDs are worth keeping an eye on.";
+        frame.append(note);
+        return;
+      }
+      const iframe = document.createElement("iframe");
+      iframe.title = email.name + ", rendered for: " + label(scenario.id);
+      iframe.addEventListener("load", () => {
+        iframe.style.height = iframe.contentDocument.documentElement.scrollHeight + "px";
+      });
+      iframe.src = "preview/" + email.id + "/" + scenario.id + ".html";
+      frame.append(iframe);
+    }
+
+    for (const scenario of info.scenarios) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label(scenario.id);
+      const about = document.createElement("span");
+      about.textContent = scenario.about;
+      button.append(about);
+      button.addEventListener("click", () => show(scenario, button));
+      buttons.push(button);
+      node.querySelector(".scenarios").append(button);
+    }
+
+    for (const widthButton of node.querySelectorAll(".widths button")) {
+      widthButton.addEventListener("click", () => {
+        for (const other of widthButton.parentNode.children) other.setAttribute("aria-pressed", other === widthButton);
+        frame.style.maxWidth = widthButton.dataset.width + "px";
+        const iframe = frame.querySelector("iframe");
+        if (iframe) {
+          // Collapse first, or the old height props the document open and it never shrinks.
+          iframe.style.height = "0";
+          setTimeout(() => {
+            iframe.style.height = iframe.contentDocument.documentElement.scrollHeight + "px";
+          }, 50);
+        }
+      });
+    }
+
+    show(info.scenarios[0], buttons[0]);
+    main.append(node);
+  }
+</script>
+</body>
+</html>

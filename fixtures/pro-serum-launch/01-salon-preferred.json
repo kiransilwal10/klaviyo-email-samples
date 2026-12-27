@@ -1,0 +1,18 @@
+{
+  "_about": "Salon on the Preferred tier with an account rep and two products to restock.",
+  "_now": "2027-01-12",
+  "person": {
+    "first_name": "Jo",
+    "email": "jo@copperandcomb.example",
+    "Practice Name": "Copper & Comb",
+    "Account Type": "Salon",
+    "Pro Tier": "Preferred",
+    "Account Rep Name": "Dana Whitfield",
+    "Account Rep Email": "dana@fernhollow.example",
+    "Recommended Products": ["FH-DRC-60", "FH-SS-2OZ"]
+  },
+  "expect": {
+    "contains": ["Hi Jo,", "Copper &amp; Comb can send them home", "$28.80", "Preferred pricing, 40% off retail.", "Restock your usuals", "restock_item-1", "restock_item-2", "Dana Whitfield", "mailto:dana@fernhollow.example"],
+    "excludes": ["$33.60", "Partner pricing"]
+  }
+}

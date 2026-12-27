@@ -1,0 +1,132 @@
+<!-- @meta
+title: Welcome to Fernhollow
+subject: Welcome to Fernhollow. Here's how this works.
+preheader: What to expect month by month, and one small thing to do today.
+utm_campaign: flow_welcome_e1
+sends: Welcome flow, email 1. Triggered when someone joins the newsletter list.
+-->
+<!-- @include open.html -->
+<!-- @include header.html -->
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-card" style="background-color:#FFFDF8;border-radius:12px;">
+
+  <!--# ---------- hero ---------- -->
+  <tr>
+    <td class="px c-ink" style="padding:40px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+      <p class="c-accent" style="margin:0 0 12px 0;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9A4117;">Welcome</p>
+
+      <!--# No "Hi there". If the name is missing the sentence just closes early,
+            so it reads like it was written that way. -->
+      <h1 class="h1 serif c-ink" style="margin:0 0 16px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:36px;line-height:42px;font-weight:600;letter-spacing:-0.4px;color:#1E2A22;">Good to have you here{% if first_name %}, {{ first_name|title }}{% endif %}.</h1>
+
+      <!--# Hair Goal comes from the quiz. Anything we don't have copy for,
+            including no answer at all, falls through to the last branch. -->
+      {% if person|lookup:'Hair Goal' == 'Thinning' %}
+      <p style="margin:0 0 16px 0;font-size:16px;line-height:26px;">You told us you're seeing more scalp than you used to. That's the most common reason people find us, and it's what the Daily Root Complex was built around.</p>
+      {% elif person|lookup:'Hair Goal' == 'Shedding' %}
+      <p style="margin:0 0 16px 0;font-size:16px;line-height:26px;">You told us there's more hair in the shower drain and on the brush than there used to be. A steady daily routine is where we start with that.</p>
+      {% elif person|lookup:'Hair Goal' == 'Postpartum' %}
+      <p style="margin:0 0 16px 0;font-size:16px;line-height:26px;">You told us the shedding started after having a baby. It's common and it usually settles. A simple routine can make the wait feel less out of your hands.</p>
+      {% else %}
+      <p style="margin:0 0 16px 0;font-size:16px;line-height:26px;">Hair changes for a lot of reasons: stress, hormones, age, what's on your plate. Whatever brought you here, the plan is the same. A small daily routine, kept up long enough to matter.</p>
+      {% endif %}
+
+      <p style="margin:0;font-size:16px;line-height:26px;">Here's what happens next. It takes about a minute to read.</p>
+    </td>
+  </tr>
+
+  <!--# ---------- quiz match, or a nudge to take the quiz ---------- -->
+  <tr>
+    <td class="px" style="padding:28px 32px 0 32px;">
+      <!--# The outer if matters. A catalog lookup that finds nothing makes Klaviyo
+            skip the whole send for that profile, so only look up when there's an ID. -->
+      {% if person|lookup:'Recommended Product ID' %}
+      {% catalog person|lookup:'Recommended Product ID' %}
+      <!-- @include product-card.html
+           img="{{ catalog_item.featured_image.full.src }}"
+           alt="{{ catalog_item.title }}"
+           eyebrow="Your quiz match"
+           title="{{ catalog_item.title }}"
+           body="{{ catalog_item.metadata|lookup:'tagline'|default:'Picked from your quiz answers.' }}"
+           href="{{ catalog_item.url }}"
+           cta="See what's in it"
+           utm="match_product"
+      -->
+      {% endcatalog %}
+      {% else %}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-panel" style="background-color:#E7ECDF;border-radius:10px;">
+        <tr>
+          <td class="c-ink" style="padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+            <p class="c-accent" style="margin:0 0 6px 0;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9A4117;">Two minutes</p>
+            <h2 class="serif c-ink" style="margin:0 0 8px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:600;color:#1E2A22;">Not sure where to start?</h2>
+            <p style="margin:0 0 16px 0;font-size:15px;line-height:23px;">Answer a few questions about your hair and your day, and we'll point you to the formula that fits.</p>
+            <!-- @include button.html href="https://www.fernhollow.example/quiz" label="Take the hair quiz" utm="quiz_cta" -->
+          </td>
+        </tr>
+      </table>
+      {% endif %}
+    </td>
+  </tr>
+
+  <!--# ---------- what to expect ---------- -->
+  <tr>
+    <td class="px c-ink" style="padding:36px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+      <h2 class="serif c-ink" style="margin:0 0 20px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:24px;line-height:30px;font-weight:600;color:#1E2A22;">What to expect</h2>
+
+      <!--# The number badges repeat what the headings say, so screen readers skip them. -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="52" valign="top" aria-hidden="true" style="padding:2px 0 24px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="num" width="36" height="36" align="center" valign="middle" style="width:36px;height:36px;background-color:#1F4A33;border-radius:18px;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:36px;font-weight:700;">1</td></tr></table>
+          </td>
+          <td valign="top" style="padding:0 0 24px 0;">
+            <h3 style="margin:0 0 4px 0;font-size:16px;line-height:24px;font-weight:700;">Month 1: build the habit</h3>
+            <p style="margin:0;font-size:15px;line-height:23px;">Four capsules a day, with a meal. Nothing visible changes yet, and that's normal. Take one photo of your part in good light so you have a starting point.</p>
+          </td>
+        </tr>
+        <tr>
+          <td width="52" valign="top" aria-hidden="true" style="padding:2px 0 24px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="num" width="36" height="36" align="center" valign="middle" style="width:36px;height:36px;background-color:#1F4A33;border-radius:18px;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:36px;font-weight:700;">3</td></tr></table>
+          </td>
+          <td valign="top" style="padding:0 0 24px 0;">
+            <h3 style="margin:0 0 4px 0;font-size:16px;line-height:24px;font-weight:700;">Month 3: check in</h3>
+            <p style="margin:0;font-size:15px;line-height:23px;">Hair grows about half an inch a month, so progress is slow by design. We'll email you a short check-in around now.</p>
+          </td>
+        </tr>
+        <tr>
+          <td width="52" valign="top" aria-hidden="true" style="padding:2px 0 0 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="num" width="36" height="36" align="center" valign="middle" style="width:36px;height:36px;background-color:#1F4A33;border-radius:18px;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:36px;font-weight:700;">6</td></tr></table>
+          </td>
+          <td valign="top" style="padding:0;">
+            <h3 style="margin:0 0 4px 0;font-size:16px;line-height:24px;font-weight:700;">Month 6: compare photos</h3>
+            <p style="margin:0;font-size:15px;line-height:23px;">Put a new photo next to the one from month 1. Six months is long enough to judge honestly.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!--# ---------- next step, depending on whether they've already subscribed ---------- -->
+  <tr>
+    <td class="px c-ink" style="padding:36px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+      {% if person|lookup:'Subscription Status' == 'active' %}
+      <h2 class="serif c-ink" style="margin:0 0 8px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:24px;line-height:30px;font-weight:600;color:#1E2A22;">Your first box is being packed</h2>
+      <p style="margin:0 0 20px 0;font-size:16px;line-height:26px;">It ships within two business days, and we'll email tracking the moment it leaves. You can move, skip, or cancel any refill from your account.</p>
+      <!-- @include button.html href="https://www.fernhollow.example/account/subscriptions" label="Manage my subscription" utm="next-step_manage" -->
+      {% else %}
+      <h2 class="serif c-ink" style="margin:0 0 8px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:24px;line-height:30px;font-weight:600;color:#1E2A22;">Ready when you are</h2>
+      <p style="margin:0 0 20px 0;font-size:16px;line-height:26px;">Most people start with a monthly refill so the habit has a chance to stick. You can pause or cancel whenever you like.</p>
+      <!-- @include button.html href="https://www.fernhollow.example/products/daily-root-complex" label="Start my routine" utm="next-step_start" -->
+      {% endif %}
+    </td>
+  </tr>
+
+  <tr>
+    <td class="px" style="padding:36px 32px 36px 32px;">
+      <!-- @include help.html -->
+    </td>
+  </tr>
+</table>
+
+<!-- @include footer.html reason="You're getting this because you signed up for emails at fernhollow.example." -->
+<!-- @include close.html -->

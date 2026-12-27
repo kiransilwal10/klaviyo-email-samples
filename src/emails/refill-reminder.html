@@ -1,0 +1,139 @@
+<!-- @meta
+title: Your Fernhollow refill is coming up
+subject: Your refill ships {% if event.next_charge_date %}{{ event.next_charge_date|format_date_string|date:'F j' }}{% else %}soon{% endif %}
+preheader: Nothing to do if you're all set. Skip, move, or add to it before it ships.
+utm_campaign: flow_refill-reminder_e1
+sends: Refill reminder flow, email 1. Triggered by the subscription app's upcoming-charge event, three days ahead.
+-->
+<!-- @include open.html -->
+<!-- @include header.html -->
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-card" style="background-color:#FFFDF8;border-radius:12px;">
+
+  <!--# ---------- hero ---------- -->
+  <tr>
+    <td class="px c-ink" style="padding:40px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+      <p class="c-accent" style="margin:0 0 12px 0;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9A4117;">Refill reminder</p>
+
+      <!--# next_charge_date arrives as an ISO string. format_date_string makes it a
+            date, then the date filter prints it as "Tuesday, January 5". -->
+      <h1 class="h1 serif c-ink" style="margin:0 0 16px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:36px;line-height:42px;font-weight:600;letter-spacing:-0.4px;color:#1E2A22;">Your refill ships {% if event.next_charge_date %}{{ event.next_charge_date|format_date_string|date:'l, F j' }}{% else %}soon{% endif %}.</h1>
+
+      <p style="margin:0;font-size:16px;line-height:26px;">{% if first_name %}{{ first_name|title }}, nothing{% else %}Nothing{% endif %} to do if you're all set. We'll charge the card on file and email tracking once the box is out the door.</p>
+    </td>
+  </tr>
+
+  <!--# ---------- what's in the box ---------- -->
+  <tr>
+    <td class="px c-ink" style="padding:32px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+      <h2 class="serif c-ink" style="margin:0 0 4px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:24px;line-height:30px;font-weight:600;color:#1E2A22;">In this box</h2>
+
+      {% if event.extra.line_items %}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        {% for item in event.extra.line_items %}
+        <tr>
+          <!--# Item photos sit next to the item name, so they get empty alt text. -->
+          <td class="rule" width="80" valign="top" style="padding:16px 0 16px 0;border-bottom:1px solid #DDD6C6;">
+            <img src="{{ item.image|default:'https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/placeholder.png' }}" width="64" height="64" alt="" style="display:block;width:64px;height:64px;border-radius:6px;">
+          </td>
+          <td class="rule" valign="top" style="padding:16px 12px 16px 0;border-bottom:1px solid #DDD6C6;">
+            <p style="margin:0;font-size:16px;line-height:24px;font-weight:700;">{{ item.title|default:'Fernhollow refill' }}</p>
+            <p class="c-muted" style="margin:0;font-size:14px;line-height:22px;color:#56605A;">{% if item.variant %}{{ item.variant }}<br>{% endif %}Qty {{ item.quantity|default:1 }}</p>
+          </td>
+          <td class="rule" align="right" valign="top" style="padding:16px 0 16px 0;border-bottom:1px solid #DDD6C6;font-size:16px;line-height:24px;white-space:nowrap;">
+            {% if item.line_price %}{% currency_format item.line_price %}{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+        {% if event|lookup:'$value' %}
+        <tr>
+          <td colspan="2" style="padding:16px 12px 0 0;font-size:16px;line-height:24px;font-weight:700;">Total</td>
+          <td align="right" style="padding:16px 0 0 0;font-size:16px;line-height:24px;font-weight:700;white-space:nowrap;">{% currency_format event|lookup:'$value' %}</td>
+        </tr>
+        {% endif %}
+      </table>
+      {% else %}
+      <!--# No line items in the payload. Say something true instead of showing an empty table. -->
+      <p style="margin:8px 0 0 0;font-size:16px;line-height:26px;">Your usual order. The full list is in your account, along with the total.</p>
+      {% endif %}
+
+      {% if event.shipping_address.city %}
+      <p class="c-muted" style="margin:16px 0 0 0;font-size:14px;line-height:22px;color:#56605A;">Shipping to {{ event.shipping_address.city }}{% if event.shipping_address.region %}, {{ event.shipping_address.region }}{% endif %}.</p>
+      {% endif %}
+    </td>
+  </tr>
+
+  <!--# ---------- change it ---------- -->
+  <tr>
+    <td class="px c-ink" style="padding:28px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+      <!--# With a subscription ID the links land on that subscription. Without one
+            they land on the account page, which is still the right place. -->
+      <!-- @include button.html href="https://www.fernhollow.example/account/subscriptions{% if event.subscription_id %}/{{ event.subscription_id }}{% endif %}" label="Review my refill" utm="actions_review" -->
+      <p style="margin:16px 0 0 0;font-size:15px;line-height:23px;">
+        <a href="https://www.fernhollow.example/account/subscriptions{% if event.subscription_id %}/{{ event.subscription_id }}{% endif %}?action=skip" data-utm="actions_skip" class="c-link" style="color:#1F4A33;text-decoration:underline;">Skip this refill</a>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <a href="https://www.fernhollow.example/account/subscriptions{% if event.subscription_id %}/{{ event.subscription_id }}{% endif %}?action=reschedule" data-utm="actions_reschedule" class="c-link" style="color:#1F4A33;text-decoration:underline;">Change the ship date</a>
+      </p>
+    </td>
+  </tr>
+
+  <!--# ---------- milestone, from month 3 on ---------- -->
+  <!--# Subscription Month has to be stored as a number. As text, or missing,
+        both comparisons are false and the block stays hidden. -->
+  {% if person|lookup:'Subscription Month' >= 6 %}
+  <tr>
+    <td class="px" style="padding:32px 32px 0 32px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-panel" style="background-color:#E7ECDF;border-radius:10px;">
+        <tr>
+          <td class="c-ink" style="padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+            <p class="c-accent" style="margin:0 0 6px 0;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9A4117;">Month {{ person|lookup:'Subscription Month' }}</p>
+            <h2 class="serif c-ink" style="margin:0 0 8px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:600;color:#1E2A22;">Time for a side-by-side</h2>
+            <p style="margin:0;font-size:15px;line-height:23px;">Find the photo you took at the start and take a new one in the same light. Six months is long enough to compare honestly.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  {% elif person|lookup:'Subscription Month' >= 3 %}
+  <tr>
+    <td class="px" style="padding:32px 32px 0 32px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-panel" style="background-color:#E7ECDF;border-radius:10px;">
+        <tr>
+          <td class="c-ink" style="padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1E2A22;">
+            <p class="c-accent" style="margin:0 0 6px 0;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9A4117;">Month {{ person|lookup:'Subscription Month' }}</p>
+            <h2 class="serif c-ink" style="margin:0 0 8px 0;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:600;color:#1E2A22;">A good time for a photo</h2>
+            <p style="margin:0;font-size:15px;line-height:23px;">Hair grows about half an inch a month, so progress is slow by design. Take a photo of your part today and you'll have something real to compare against at month six.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  {% endif %}
+
+  <!--# ---------- add-on, hidden for people who already get the serum ---------- -->
+  {% if not person|lookup:'Has Scalp Serum' %}
+  <tr>
+    <td class="px" style="padding:32px 32px 0 32px;">
+      <!-- @include product-card.html
+           img="https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/scalp-serum.png"
+           alt="Scalp Serum in a dropper bottle"
+           eyebrow="Add to this box"
+           title="Scalp Serum"
+           body="A light leave-in for the scalp, used at night. Add it before this refill ships and it rides along with no extra shipping."
+           href="https://www.fernhollow.example/products/scalp-serum"
+           cta="Add Scalp Serum to this refill"
+           utm="addon_scalp-serum"
+      -->
+    </td>
+  </tr>
+  {% endif %}
+
+  <tr>
+    <td class="px" style="padding:36px 32px 36px 32px;">
+      <!-- @include help.html -->
+    </td>
+  </tr>
+</table>
+
+<!-- @include footer.html reason="You're getting this because you have an active Fernhollow subscription." -->
+<!-- @include close.html -->

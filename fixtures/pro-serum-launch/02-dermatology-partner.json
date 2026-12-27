@@ -1,0 +1,16 @@
+{
+  "_about": "Dermatology practice on the base tier. Rep is named but has no email on file. Nothing to restock.",
+  "_now": "2027-01-12",
+  "person": {
+    "first_name": "priya",
+    "email": "priya@blueridgederm.example",
+    "Practice Name": "Blue Ridge Dermatology",
+    "Account Type": "Dermatology",
+    "Pro Tier": "Partner",
+    "Account Rep Name": "Sam Ortega"
+  },
+  "expect": {
+    "contains": ["Hi Priya,", "between visits", "Blue Ridge Dermatology can stock", "$33.60", "Partner pricing, 30% off retail.", "Sam Ortega", "mailto:pro@fernhollow.example"],
+    "excludes": ["$28.80", "Restock your usuals"]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_about": "The common case: two items, month three, no serum on the subscription yet.",
+  "_now": "2027-01-02",
+  "person": {
+    "first_name": "Marisol",
+    "email": "marisol@example.com",
+    "Subscription Month": 3
+  },
+  "event": {
+    "subscription_id": "sub_48213",
+    "next_charge_date": "2027-01-05T00:00:00",
+    "$value": 84.0,
+    "shipping_address": { "city": "Asheville", "region": "NC" },
+    "extra": {
+      "line_items": [
+        { "title": "Daily Root Complex", "variant": "60 capsules", "quantity": 1, "line_price": 58.0, "image": "https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/daily-root-complex.png" },
+        { "title": "Gentle Scalp Wash", "variant": "8 oz", "quantity": 1, "line_price": 26.0, "image": "https://kiransilwal10.github.io/klaviyo-email-samples/assets/img/gentle-scalp-wash.png" }
+      ]
+    }
+  },
+  "expect": {
+    "contains": ["Your refill ships Tuesday, January 5.", "Marisol, nothing to do", "Daily Root Complex", "$58.00", "$84.00", "Shipping to Asheville, NC.", "Month 3", "A good time for a photo", "Add Scalp Serum to this refill", "subscriptions/sub_48213"],
+    "excludes": ["Time for a side-by-side", "Your usual order"]
+  }
+}

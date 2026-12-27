@@ -1,0 +1,19 @@
+{
+  "_about": "Worst case: no name, no date, no address, no total, and an item missing its photo, variant and price.",
+  "_now": "2027-01-02",
+  "person": {
+    "email": "someone@example.com",
+    "Subscription Month": "4"
+  },
+  "event": {
+    "extra": {
+      "line_items": [
+        { "title": "Daily Root Complex" }
+      ]
+    }
+  },
+  "expect": {
+    "contains": ["Your refill ships soon.", "Nothing to do if you're all set.", "Daily Root Complex", "Qty 1", "placeholder.png", "account/subscriptions?action=skip"],
+    "excludes": ["Shipping to", "Total", "Month 4", ", nothing"]
+  }
+}

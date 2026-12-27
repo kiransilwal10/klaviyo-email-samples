@@ -1,0 +1,15 @@
+{
+  "_about": "Took the quiz, has a product match, already subscribed.",
+  "_now": "2027-01-04",
+  "person": {
+    "first_name": "Marisol",
+    "email": "marisol@example.com",
+    "Hair Goal": "Thinning",
+    "Recommended Product ID": "FH-DRC-60",
+    "Subscription Status": "active"
+  },
+  "expect": {
+    "contains": ["Good to have you here, Marisol.", "seeing more scalp", "Your quiz match", "Daily Root Complex", "Manage my subscription"],
+    "excludes": ["Take the hair quiz", "Start my routine"]
+  }
+}
